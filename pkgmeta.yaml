@@ -1,11 +1,21 @@
 package-as: TankTools
+
+# The addon folder sits one level down in the repo. The packager copies the repo into
+# TankTools/, so move the inner folder up to the top of the zip (same as ChattyLittleNpc);
+# without this the zip is nested twice and WoW won't load it. The ignore list keeps the
+# CurseForge zip equal to the GitHub release zip, which contains only TankTools/.
+move-folders:
+  TankTools/TankTools: TankTools
 ignore:
-  - deploy.py
-  - release.py
-  - README.md
-  - assets
-  - .vscode
   - .github
+  - .gitignore
+  - .luarc.json
+  - .vscode
   - .venv
   - __pycache__
-  - .luarc.json
+  - README.md
+  - CLAUDE.md
+  - assets
+  - deploy.py
+  - release.py
+  - tests
